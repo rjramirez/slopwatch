@@ -18,6 +18,8 @@ export default function Layout({ children }: LayoutProps) {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard' },
     { href: '/repositories', label: 'Repositories' },
+    { href: '/analytics/trends', label: 'Trends' },
+    { href: '/analytics/leaderboard', label: 'Leaderboard' },
   ];
 
   return (

@@ -6,9 +6,11 @@ import pullRequestsRoutes, { setPullRequestsServices } from './routes/pull-reque
 import scoringRoutes, { setScoringServices } from './routes/scoring';
 import authRoutes, { setAuthServices } from './routes/auth';
 import webhookRoutes, { setWebhookServices } from './routes/webhooks';
+import analyticsRoutes, { setAnalyticsServices } from './routes/analytics';
 import { GitHubService } from './services/github.service';
 import { DatabaseService } from './services/database.service';
 import { AuthService } from './services/auth.service';
+import { TrendService } from './services/trend.service';
 
 dotenv.config();
 
@@ -31,6 +33,7 @@ setPullRequestsServices(githubService, dbService);
 setScoringServices(dbService);
 setAuthServices(authService, dbService);
 setWebhookServices(githubService, dbService);
+setAnalyticsServices(dbService);
 
 // Middleware
 app.use(express.json());
@@ -49,6 +52,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/repositories', repositoriesRoutes);
 app.use('/api/pull-requests', pullRequestsRoutes);
 app.use('/api/scoring', scoringRoutes);
+app.use('/api/analytics', analyticsRoutes);
 app.use('/api/webhooks', webhookRoutes);
 
 // Error handling

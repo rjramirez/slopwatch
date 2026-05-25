@@ -56,4 +56,22 @@ export const scoringApi = {
   getSlopDetections: (repositoryId: string) => api.get(`/api/scoring/slop/${repositoryId}`),
 };
 
+export const analyticsApi = {
+  getDeveloperLeaderboard: (limit?: number) =>
+    api.get('/api/analytics/leaderboard/developers', { params: limit ? { limit } : {} }),
+  getRepositoryLeaderboard: (limit?: number) =>
+    api.get('/api/analytics/leaderboard/repositories', { params: limit ? { limit } : {} }),
+  getOrganization: () => api.get('/api/analytics/organization'),
+  getTopPerformers: (limit?: number) =>
+    api.get('/api/analytics/top-performers', { params: limit ? { limit } : {} }),
+  getRepositoryTrends: (repositoryId: string, days?: number) =>
+    api.get(`/api/analytics/trends/repository/${repositoryId}`, { params: days ? { days } : {} }),
+  getDeveloperMetrics: (userId: string, repositoryId?: string) =>
+    api.get(`/api/analytics/developer/${userId}`, { params: repositoryId ? { repositoryId } : {} }),
+  getTeamMetrics: (organizationId?: string) =>
+    api.get('/api/analytics/team', { params: organizationId ? { organizationId } : {} }),
+  compareRepositories: (repoIds: string[]) =>
+    api.get('/api/analytics/compare', { params: { repos: repoIds.join(',') } }),
+};
+
 export default api;
