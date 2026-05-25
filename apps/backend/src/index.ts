@@ -7,6 +7,7 @@ import scoringRoutes, { setScoringServices } from './routes/scoring';
 import authRoutes, { setAuthServices } from './routes/auth';
 import webhookRoutes, { setWebhookServices } from './routes/webhooks';
 import analyticsRoutes, { setAnalyticsServices } from './routes/analytics';
+import slopDetectionRoutes, { setSlopDetectionServices } from './routes/slop-detection';
 import { GitHubService } from './services/github.service';
 import { DatabaseService } from './services/database.service';
 import { AuthService } from './services/auth.service';
@@ -34,6 +35,7 @@ setScoringServices(dbService);
 setAuthServices(authService, dbService);
 setWebhookServices(githubService, dbService);
 setAnalyticsServices(dbService);
+setSlopDetectionServices(dbService);
 
 // Middleware
 app.use(express.json());
@@ -53,6 +55,7 @@ app.use('/api/repositories', repositoriesRoutes);
 app.use('/api/pull-requests', pullRequestsRoutes);
 app.use('/api/scoring', scoringRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/slop', slopDetectionRoutes);
 app.use('/api/webhooks', webhookRoutes);
 
 // Error handling

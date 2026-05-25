@@ -20,6 +20,7 @@ export default function Layout({ children }: LayoutProps) {
     { href: '/repositories', label: 'Repositories' },
     { href: '/analytics/trends', label: 'Trends' },
     { href: '/analytics/leaderboard', label: 'Leaderboard' },
+    { href: '/analytics/slop-detection', label: 'Slop Detection' },
   ];
 
   return (
