@@ -1,0 +1,1 @@
+{"name":"@slopwatch/config","version":"0.1.0","description":"Shared configuration for SlopWatch","private":true,"main":"dist/index.js","scripts":{"build":"tsc","type-check":"tsc --noEmit","clean":"rm -rf dist"},"devDependencies":{"typescript":"^5.2.2"}}

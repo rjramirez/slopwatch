@@ -1,0 +1,1 @@
+{"name":"@slopwatch/types","version":"0.1.0","description":"Shared TypeScript types for SlopWatch","private":true,"main":"dist/index.d.ts","types":"dist/index.d.ts","scripts":{"build":"tsc","type-check":"tsc --noEmit","clean":"rm -rf dist"},"devDependencies":{"typescript":"^5.2.2"}}

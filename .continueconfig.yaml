@@ -1,0 +1,3 @@
+slashCommands:
+  - name: caveman
+    description: Switch to caveman terse mode
